@@ -1,0 +1,35 @@
+services:
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    networks:
+      - publica
+
+  api:
+    image: node:25.8-alpine3.22
+    user: "node"
+    working_dir: /home/node/app
+    tty: true
+    stdin_open: true
+    environment:
+      - NODE_ENV=production
+    command: sh -c "tail -f /dev/null"
+    networks:
+      - publica
+      - privada
+
+  mysql:
+    image: mysql:9.6.0
+    environment:
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wordpress
+      MYSQL_PASSWORD: wordpress
+      MYSQL_ROOT_PASSWORD: wordpress
+    networks:
+      - privada
+
+networks:
+  publica:
+  privada:
+    internal: true
